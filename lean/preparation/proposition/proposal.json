@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $t=y^2$, an indeterminate over $\\mathbb{Z}$. In degree $n$, the module $C_n^m$ is free on the length-$n$ words in $X^{(m)}$, with the empty word as the sole basis word in degree zero.",
+      "id": "coefficient-ring-and-word-modules",
+      "lean_fragment": "  let k := Polynomial ℤ\n  let Word (m n : ℕ) := Fin n → Fin (m + 1)\n  let Chain (m n : ℕ) := Word m n →₀ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On adjacent letters $a,b\\in X^{(m)}$, the normalized operator acts by\n$$\nR^{(m)}(a\\otimes b)=\n\\begin{cases}\n(1-t)(a\\otimes b)+t(b\\otimes a),&a<b,\\\\\nb\\otimes a,&a\\ge b.\n\\end{cases}\n$$",
+      "id": "normalized-crossing",
+      "lean_fragment": "  let crossingWeights (m : ℕ) (a b : Fin (m + 1)) :\n      (Fin (m + 1) × Fin (m + 1)) →₀ k :=\n    if a ≥ b then\n      Finsupp.single (b, a) 1\n    else\n      Finsupp.single (a, b) (1 - Polynomial.X) +\n        Finsupp.single (b, a) Polynomial.X\n  let crossing (m n : ℕ) (j : Fin n) : Chain m (n + 1) →ₗ[k] Chain m (n + 1) :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      let left := j.castSucc\n      let right := j.succ\n      Finsupp.linearCombination k\n        (fun ab : Fin (m + 1) × Fin (m + 1) =>\n          Finsupp.single (Function.update (Function.update w left ab.1) right ab.2) (1 : k))\n        (crossingWeights m (w left) (w right)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the left face $d_i^\\ell$, apply this operator to successive adjacent pairs from positions $(i-1,i)$ down to $(1,2)$, then delete the first letter. For the right face $d_i^r$, start at $(i,i+1)$ and continue to $(n-1,n)$, then delete the last letter. If there are no crossings, use only the corresponding deletion. Extend the faces $k$-linearly and set",
+      "id": "face-maps",
+      "lean_fragment": "  let crossing (m n : ℕ) (j : Fin n) : Chain m (n + 1) →ₗ[k] Chain m (n + 1) :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      let left := j.castSucc\n      let right := j.succ\n      Finsupp.linearCombination k\n        (fun ab : Fin (m + 1) × Fin (m + 1) =>\n          Finsupp.single (Function.update (Function.update w left ab.1) right ab.2) (1 : k))\n        (crossingWeights m (w left) (w right)))\n  let leftWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.succ) (1 : k))\n  let rightWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.castSucc) (1 : k))\n  let leftFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := ((List.finRange n).filter (fun j => decide (j.val < i.val))).reverse\n    leftWall m n (positions.foldl (fun v j => crossing m n j v) c)\n  let rightFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := (List.finRange n).filter (fun j => decide (i.val ≤ j.val))\n    rightWall m n (positions.foldl (fun v j => crossing m n j v) c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\partial_n=\\sum_{i=1}^n(-1)^i(d_i^\\ell-d_i^r)\\quad(n\\ge 1),\\qquad \\partial_0=0.\n$$\nPrepending the maximum letter satisfies $\\partial_n(v_m w)=-v_m\\partial_{n-1}(w)$ for $n\\ge 2$. The two faces agree in degree one, so $\\partial_1=0$. Thus the ambient boundary restricts to $D_\\bullet^m$.",
+      "id": "alternating-boundary",
+      "lean_fragment": "  let leftWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.succ) (1 : k))\n  let rightWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.castSucc) (1 : k))\n  let leftFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := ((List.finRange n).filter (fun j => decide (j.val < i.val))).reverse\n    leftWall m n (positions.foldl (fun v j => crossing m n j v) c)\n  let rightFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := (List.finRange n).filter (fun j => decide (i.val ≤ j.val))\n    rightWall m n (positions.foldl (fun v j => crossing m n j v) c)\n  let boundary (m n : ℕ) (c : Chain m (n + 1)) : Chain m n :=\n    ∑ i : Fin (n + 1), ((-1 : k) ^ (i.val + 1)) • (leftFace m n i c - rightFace m n i c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D_0^m=0$. For each $n\\ge 1$, let $D_n^m=v_m C_{n-1}^m$ be the $k$-span of the length-$n$ basis words whose first letter is $v_m$. The remaining $n-1$ letters may be any letters of $X^{(m)}$, including further copies of $v_m$.",
+      "id": "maximum-letter-prefix",
+      "lean_fragment": "  let prefix (m n : ℕ) : Submodule k (Chain m n) :=\n    Finsupp.supported k k {w : Word m n | ∃ i : Fin n, i.val = 0 ∧ w i = Fin.last m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prepending the maximum letter satisfies $\\partial_n(v_m w)=-v_m\\partial_{n-1}(w)$ for $n\\ge 2$. The two faces agree in degree one, so $\\partial_1=0$. Thus the ambient boundary restricts to $D_\\bullet^m$.",
+      "id": "restricted-differential",
+      "lean_fragment": "  let crossingWeights (m : ℕ) (a b : Fin (m + 1)) :\n      (Fin (m + 1) × Fin (m + 1)) →₀ k :=\n    if a ≥ b then\n      Finsupp.single (b, a) 1\n    else\n      Finsupp.single (a, b) (1 - Polynomial.X) +\n        Finsupp.single (b, a) Polynomial.X\n  let crossing (m n : ℕ) (j : Fin n) : Chain m (n + 1) →ₗ[k] Chain m (n + 1) :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      let left := j.castSucc\n      let right := j.succ\n      Finsupp.linearCombination k\n        (fun ab : Fin (m + 1) × Fin (m + 1) =>\n          Finsupp.single (Function.update (Function.update w left ab.1) right ab.2) (1 : k))\n        (crossingWeights m (w left) (w right)))\n  let leftWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.succ) (1 : k))\n  let rightWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.castSucc) (1 : k))\n  let leftFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := ((List.finRange n).filter (fun j => decide (j.val < i.val))).reverse\n    leftWall m n (positions.foldl (fun v j => crossing m n j v) c)\n  let rightFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := (List.finRange n).filter (fun j => decide (i.val ≤ j.val))\n    rightWall m n (positions.foldl (fun v j => crossing m n j v) c)\n  let boundary (m n : ℕ) (c : Chain m (n + 1)) : Chain m n :=\n    ∑ i : Fin (n + 1), ((-1 : k) ^ (i.val + 1)) • (leftFace m n i c - rightFace m n i c)\n  let prefix (m n : ℕ) : Submodule k (Chain m n) :=\n    Finsupp.supported k k {w : Word m n | ∃ i : Fin n, i.val = 0 ∧ w i = Fin.last m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inclusion $D_\\bullet^m\\hookrightarrow C_\\bullet^m$ split as a map of chain complexes for every $m\\ge 1$? Equivalently, for each $m$ does there exist a single family of $k$-linear maps $p_n:C_n^m\\to D_n^m$ for all $n\\ge 0$ such that\n$$\np_n\\circ\\iota_n=\\mathrm{id}_{D_n^m}\\quad(n\\ge 0),\\qquad\np_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n\\quad(n\\ge 1),\n$$\nwhere $\\iota_n$ is the inclusion and $\\partial_n^D$ is the restricted boundary?",
+      "id": "all-degree-left-inverse",
+      "lean_fragment": "  ∀ m : ℕ, ∃ p : ∀ n : ℕ, Chain m n →ₗ[k] prefix m n,\n    (∀ n : ℕ, (p n).comp (prefix m n).subtype = LinearMap.id) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inclusion $D_\\bullet^m\\hookrightarrow C_\\bullet^m$ split as a map of chain complexes for every $m\\ge 1$? Equivalently, for each $m$ does there exist a single family of $k$-linear maps $p_n:C_n^m\\to D_n^m$ for all $n\\ge 0$ such that\n$$\np_n\\circ\\iota_n=\\mathrm{id}_{D_n^m}\\quad(n\\ge 0),\\qquad\np_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n\\quad(n\\ge 1),\n$$\nwhere $\\iota_n$ is the inclusion and $\\partial_n^D$ is the restricted boundary?",
+      "id": "chain-map-condition",
+      "lean_fragment": "  ∀ m : ℕ, ∃ p : ∀ n : ℕ, Chain m n →ₗ[k] prefix m n,\n    (∀ n : ℕ, (p n).comp (prefix m n).subtype = LinearMap.id) ∧\n    ∀ (n : ℕ) (c : Chain m (n + 1)),\n      (p n (boundary m n c) : Chain m n) =\n        boundary m n (p (n + 1) c : Chain m (n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b94a688cc891830e15145d496d21d4e96e3488b5",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the proposed splitting as one family of linear retractions over the integral polynomial ring, compatible with the boundary in every positive degree.",
+      "credit": "Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun posed this question in the first arXiv version of their paper in February 2025.",
+      "motivation": "Separating the chains with a fixed maximum first letter would give a direct summand of the two-term HOMFLYPT Yang–Baxter homology and help organize calculations across alphabet sizes.",
+      "statement": "For each integer $m\\ge 1$, let $C_\\bullet^m$ be the two-term HOMFLYPT Yang–Baxter chain complex over $k=\\mathbb{Z}[y^2]$ on the ordered alphabet $X^{(m)}=\\{v_1<\\cdots<v_m\\}$. Set $D_0^m=0$. For each $n\\ge 1$, let $D_n^m=v_m C_{n-1}^m$ be the $k$-span of the length-$n$ basis words whose first letter is $v_m$. The remaining $n-1$ letters may be any letters of $X^{(m)}$, including further copies of $v_m$.\n\nDoes the inclusion $D_\\bullet^m\\hookrightarrow C_\\bullet^m$ split as a map of chain complexes for every $m\\ge 1$? Equivalently, for each $m$ does there exist a single family of $k$-linear maps $p_n:C_n^m\\to D_n^m$ for all $n\\ge 0$ such that\n$$\np_n\\circ\\iota_n=\\mathrm{id}_{D_n^m}\\quad(n\\ge 0),\\qquad\np_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n\\quad(n\\ge 1),\n$$\nwhere $\\iota_n$ is the inclusion and $\\partial_n^D$ is the restricted boundary?",
+      "title": "Splitting the Maximum-Letter Prefix Subcomplex in HOMFLYPT Yang–Baxter Homology"
+    },
+    "zh": {
+      "contribution": "形式化目标将分裂表述为整系数多项式环上的一族线性收缩映射，并要求同一族映射在所有正次数与边界交换。",
+      "credit": "Anthony Christiana、Ben Clingenpeel、Huizheng Guo、Jinseok Oh、Józef H. Przytycki、Xiao Wang 和 Hongdae Yun 在二〇二五年二月的 arXiv 预印本第一版中提出这一问题。",
+      "motivation": "若以最大字母起首的链能在链复形层面分出，便可得到二项 HOMFLYPT 杨–巴克斯特同调中的一个直和因子，有助于整理不同字母表大小下的计算。",
+      "statement": "对每个整数 $m\\ge 1$，设 $C_\\bullet^m$ 为有序字母表 $X^{(m)}=\\{v_1<\\cdots<v_m\\}$ 在系数环 $k=\\mathbb{Z}[y^2]$ 上的二项 HOMFLYPT 杨–巴克斯特链复形。令 $D_0^m=0$。对每个 $n\\ge 1$，令 $D_n^m=v_m C_{n-1}^m$ 为全部以 $v_m$ 起首的长为 $n$ 的基字在 $k$ 上的张成子模。余下的 $n-1$ 个字母可以取自整个 $X^{(m)}$，允许再次出现 $v_m$。\n\n对每个 $m\\ge 1$，包含映射 $D_\\bullet^m\\hookrightarrow C_\\bullet^m$ 是否都在链复形层面分裂？等价地，对每个 $m$，是否存在一族同时对所有 $n\\ge 0$ 定义的 $k$-线性映射 $p_n:C_n^m\\to D_n^m$，满足\n$$\np_n\\circ\\iota_n=\\mathrm{id}_{D_n^m}\\quad(n\\ge 0),\\qquad\np_{n-1}\\circ\\partial_n=\\partial_n^D\\circ p_n\\quad(n\\ge 1),\n$$\n其中 $\\iota_n$ 是包含映射，$\\partial_n^D$ 是限制到子复形上的边界？",
+      "title": "HOMFLYPT 杨–巴克斯特同调中的最大字母前缀子复形分裂猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084548-AE25-HomflyptYangBaxterMaximumLetterPrefixSplitting",
+  "review_scope": {
+    "boundary_cases": "In degree zero the ambient module has the empty basis word and the prefix subset is empty. The boundary from degree one is zero because both faces delete the only letter.",
+    "correspondence": {
+      "conclusion": "For each alphabet there is a linear retraction of the inclusion in every degree, with all components forming one chain map.",
+      "correspondence": "The successor alphabet size and the last element represent the positive size and maximum in the paper. The supported word submodule is precisely the fixed-prefix span, and the equality after inclusion expresses commutation with its restricted boundary.",
+      "definitions": "Definitions One dot Five and One dot Seven specify the normalized crossing, the ordered faces and the wall deletions. The first section gives the alternating boundary. Proposition Five dot Five establishes its behavior on ordered concatenations.",
+      "hypotheses": "The coefficient ring is the integral polynomial ring in the normalization parameter. Each finite nonempty ordered alphabet is allowed. The prefix fixes its maximum letter and the suffix uses the entire alphabet.",
+      "reviewer": "site-review-I2etHBO78I2xsapYmwLA1dbEHmeFHJIy2NaX7Y--opE",
+      "scope": "This is the first separately numbered item of Conjecture Five dot Seven. The second item has a smaller suffix alphabet, and Conjecture Five dot Six concerns the subcomplex formed from all allowed block cutoffs.",
+      "source_statement": "Conjecture Five dot Seven, part one, on page eighteen of the first arXiv version asks whether the subcomplex obtained by prepending the maximum letter to arbitrary words splits the ambient chain complex."
+    },
+    "dependencies": "The frozen target imports Mathlib for ordinary algebraic constructions and defines the crossing, faces, boundary and support in the proposition itself. The identification of the restricted differential uses Proposition Five dot Five, part two.",
+    "domains": "Alphabet sizes are positive, word lengths and chain degrees are nonnegative, and the coefficient parameter is an indeterminate over the integers.",
+    "nonvacuity": "The prefix contains the constant maximum word in each positive degree. With at least two letters it is a proper span, and the chain condition also quantifies over words starting with a smaller letter.",
+    "preparer": "site-publication-b94a688cc891830e15145d496d21d4e96e3488b5",
+    "reviewer": "site-review-I2etHBO78I2xsapYmwLA1dbEHmeFHJIy2NaX7Y--opE",
+    "source_sha256": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988",
+    "target_digest": "ff39e6cc03cf9df9e0ea1688c0220e023c131d4cc7c3d345064133d40f811a83"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anthony Christiana",
+      "Ben Clingenpeel",
+      "Huizheng Guo",
+      "Jinseok Oh",
+      "Józef H. Przytycki",
+      "Xiao Wang",
+      "Hongdae Yun"
+    ],
+    "locator": "Section Five dot One, page eighteen, Conjecture Five dot Seven, part one. Definitions One dot Five and One dot Seven on pages three and four give the normalized operator and face maps. Proposition Five dot Five on page eighteen gives the boundary identity for ordered concatenation.",
+    "path": "README.md",
+    "prior_credit": "Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun posed this conjecture in the first arXiv version published in February 2025.",
+    "revision": "b94a688cc891830e15145d496d21d4e96e3488b5",
+    "sha256": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988"
+  },
+  "source_digest": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988",
+  "sources": {
+    "README.md": {
+      "sha256": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let k := Polynomial ℤ\n  let Word (m n : ℕ) := Fin n → Fin (m + 1)\n  let Chain (m n : ℕ) := Word m n →₀ k\n  let crossingWeights (m : ℕ) (a b : Fin (m + 1)) :\n      (Fin (m + 1) × Fin (m + 1)) →₀ k :=\n    if a ≥ b then\n      Finsupp.single (b, a) 1\n    else\n      Finsupp.single (a, b) (1 - Polynomial.X) +\n        Finsupp.single (b, a) Polynomial.X\n  let crossing (m n : ℕ) (j : Fin n) : Chain m (n + 1) →ₗ[k] Chain m (n + 1) :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      let left := j.castSucc\n      let right := j.succ\n      Finsupp.linearCombination k\n        (fun ab : Fin (m + 1) × Fin (m + 1) =>\n          Finsupp.single (Function.update (Function.update w left ab.1) right ab.2) (1 : k))\n        (crossingWeights m (w left) (w right)))\n  let leftWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.succ) (1 : k))\n  let rightWall (m n : ℕ) : Chain m (n + 1) →ₗ[k] Chain m n :=\n    Finsupp.linearCombination k (fun w : Word m (n + 1) =>\n      Finsupp.single (fun j : Fin n => w j.castSucc) (1 : k))\n  let leftFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := ((List.finRange n).filter (fun j => decide (j.val < i.val))).reverse\n    leftWall m n (positions.foldl (fun v j => crossing m n j v) c)\n  let rightFace (m n : ℕ) (i : Fin (n + 1)) (c : Chain m (n + 1)) : Chain m n :=\n    let positions := (List.finRange n).filter (fun j => decide (i.val ≤ j.val))\n    rightWall m n (positions.foldl (fun v j => crossing m n j v) c)\n  let boundary (m n : ℕ) (c : Chain m (n + 1)) : Chain m n :=\n    ∑ i : Fin (n + 1), ((-1 : k) ^ (i.val + 1)) • (leftFace m n i c - rightFace m n i c)\n  let prefix (m n : ℕ) : Submodule k (Chain m n) :=\n    Finsupp.supported k k {w : Word m n | ∃ i : Fin n, i.val = 0 ∧ w i = Fin.last m}\n  ∀ m : ℕ, ∃ p : ∀ n : ℕ, Chain m n →ₗ[k] prefix m n,\n    (∀ n : ℕ, (p n).comp (prefix m n).subtype = LinearMap.id) ∧\n    ∀ (n : ℕ) (c : Chain m (n + 1)),\n      (p n (boundary m n c) : Chain m n) =\n        boundary m n (p (n + 1) c : Chain m (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "ff39e6cc03cf9df9e0ea1688c0220e023c131d4cc7c3d345064133d40f811a83"
+  },
+  "target_id": "proposition"
+}

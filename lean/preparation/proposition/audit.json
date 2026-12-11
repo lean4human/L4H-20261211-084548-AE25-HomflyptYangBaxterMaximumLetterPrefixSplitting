@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is exactly one function from the empty position set to the alphabet, which gives the empty basis word and one free copy of the coefficient ring in degree zero.",
+      "clause": "coefficient-ring-and-word-modules",
+      "conclusion": "These definitions identify the formal chain modules with the tensor powers in the paper by sending each tensor of letters to its basis word.",
+      "definitions": "The formal polynomial variable represents y squared as an indeterminate over the integers. Words are functions from the finite position set to the alphabet, and finitely supported coefficient functions form the free module.",
+      "dependencies": "Definition One dot Two fixes the nonnegative degrees, and Definitions One dot Five and One dot Seven supply the alphabet and tensor powers used here.",
+      "hypotheses": "The ordered alphabet uses its natural order. The coefficient ring is the integral polynomial ring of the normalization on page three, with the variable left formal.",
+      "nonvacuity": "The alphabet always contains its maximum and every finite length admits words, so the ambient modules have basis vectors in all degrees.",
+      "quantifiers": "Word modules are defined in every nonnegative degree and for each positive alphabet size. The Lean size parameter is one less than the number of letters.",
+      "scope_and_credit": "Christiana and coauthors specify the normalized operator over the integers with a formal variable. The rational polynomial example on page eighteen concerns the Künneth formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the inputs coincide, the weakly decreasing branch gives the same pair with coefficient one, as Definition One dot Five prescribes.",
+      "clause": "normalized-crossing",
+      "conclusion": "The two output coordinates replace the original adjacent coordinates, and their weighted sum is extended linearly to chains.",
+      "definitions": "For increasing letters the unchanged ordered pair gets one minus the variable and the swapped pair gets the variable. Weakly decreasing letters are swapped with coefficient one.",
+      "dependencies": "The coefficient cases come from Definition One dot Five on pages three and four. The two function updates act at distinct adjacent positions.",
+      "hypotheses": "The comparison is in the ordered alphabet, and all coefficients act in the same integral polynomial ring as the chain groups.",
+      "nonvacuity": "The smallest alphabet exhibits the equal letter branch and any larger alphabet has an increasing and a decreasing pair.",
+      "quantifiers": "The formula assigns a value to every ordered input pair. The local crossing extends it to each adjacent pair of positions in a word.",
+      "scope_and_credit": "This is the normalized HOMFLYPT operator used by Christiana and coauthors throughout the conjecture section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first left or last right face there are no crossings on that side. In degree one both paths have empty crossing lists and produce the empty word.",
+      "clause": "face-maps",
+      "conclusion": "The ordered folds implement the two paths in Figure One dot One and the wall maps return words one letter shorter.",
+      "definitions": "The left face applies crossings at preceding adjacent edges in reverse order and deletes the first coordinate. The right face applies crossings starting at the chosen edge in increasing order and deletes the last coordinate.",
+      "dependencies": "Definition One dot Seven on page four describes the crossings and deletion at the two walls. The formal wall maps and crossings are linear.",
+      "hypotheses": "For the zero based face position, the left edges have indices strictly smaller than that position and the right edges have indices at least that position.",
+      "nonvacuity": "At length two the interior path in each direction uses one crossing and thereby distinguishes these faces from plain deletion.",
+      "quantifiers": "In each positive input degree there is a left and a right face for each position of the input word.",
+      "scope_and_credit": "The face maps are the ambient maps of Christiana and coauthors, applied to the full alphabet in each degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary out of degree zero is conventionally zero and the formal equation only calls positive boundaries. Both deletion maps agree on length one, making that boundary zero.",
+      "clause": "alternating-boundary",
+      "conclusion": "The resulting sign and order of subtraction agree with the one based alternating boundary in the first section of the paper.",
+      "definitions": "The differential is the signed sum of the left face minus the right face. The sign exponent is the zero based position plus one.",
+      "dependencies": "The formula following Definition One dot Two gives the signs and the difference, and Definition One dot Seven specifies its two faces.",
+      "hypotheses": "The formal boundary takes an input of successor length and returns a chain in the immediately preceding nonnegative degree.",
+      "nonvacuity": "No condition on the chain is used to define the differential. The formula includes all positions at every positive degree.",
+      "quantifiers": "In each positive input degree the sum ranges over every letter position, once for each left and right face pair.",
+      "scope_and_credit": "The frozen manuscript uses the ambient differential of the original two-term chain complex, including its low degree conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The position set is empty in degree zero, so the support predicate selects no words and the submodule is zero there.",
+      "clause": "maximum-letter-prefix",
+      "conclusion": "The supported submodule equals the image of prepending one maximum letter to all words of the previous length in positive degrees.",
+      "definitions": "A word is selected precisely when its coordinate of value zero has the last alphabet value. Taking finitely supported chains on this set gives the span of those words.",
+      "dependencies": "The word module supplies the coordinate set and the largest letter is represented by the last element of the finite ordered alphabet.",
+      "hypotheses": "There is no restriction on any later coordinate. In particular the maximum may reappear in the suffix arbitrarily often.",
+      "nonvacuity": "In each positive degree the constant maximum word is selected. For alphabets with at least two letters, a word starting with a smaller letter is excluded.",
+      "quantifiers": "For every positive alphabet size and every degree, the supported word set is determined by the first position, when that position exists.",
+      "scope_and_credit": "This is the displayed subcomplex in Conjecture Five dot Seven, part one, on page eighteen. Part two restricts the alphabet of the suffix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree one maps to the zero prefix submodule by the equality of the two faces. The degree zero boundary is zero under the nonnegative grading convention.",
+      "clause": "restricted-differential",
+      "conclusion": "The boundary of the first letter term is zero, and the sign from a prefix of length one gives the negative of the boundary of the suffix with the same prefix.",
+      "definitions": "The restricted boundary is the ambient boundary acting on prefix chains, viewed in the prefix submodule one degree below.",
+      "dependencies": "Proposition Five dot Five, part two, proves the ordered concatenation identity. The formal target uses the same ambient formula and compares after inclusion.",
+      "hypotheses": "A single maximum letter is weakly greater than every suffix letter. The ordered concatenation formula therefore applies to this fixed one-letter prefix.",
+      "nonvacuity": "For length at least two the submodule contains words with both maximum and smaller letters in the suffix when the alphabet has at least two letters.",
+      "quantifiers": "The prefix identity applies to every basis suffix in degree at least one and extends linearly to all chains in the positive prefix degrees where the suffix has a boundary.",
+      "scope_and_credit": "The subcomplex property follows from the paper and is background for part one. The conjectural assertion is the existence of a chain retraction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the prefix module is zero, so the degree zero component is the unique linear map to that submodule.",
+      "clause": "all-degree-left-inverse",
+      "conclusion": "The composition is the identity on each prefix submodule, which is exactly the displayed left inverse condition in the manuscript.",
+      "definitions": "The inclusion is the subtype linear map of the prefix submodule. Composing the proposed retraction after that inclusion gives an endomorphism of the prefix submodule.",
+      "dependencies": "The prefix predicate fixes the codomain and the inclusion. The subsequent conjunct requires this same family to commute with the boundary.",
+      "hypotheses": "The maps must be linear over the integral polynomial coefficient ring and their codomains are the designated prefix submodules.",
+      "nonvacuity": "For every positive alphabet size, the degree one maximum letter must be fixed by the composition. The condition constrains the maps on nonzero basis chains.",
+      "quantifiers": "For each positive alphabet size there is one family of linear maps on all nonnegative degrees. The left inverse condition is required for every degree.",
+      "scope_and_credit": "Part one asks for splitting of the inclusion as a chain map. Its degreewise left inverse is one of the two conditions in the formal assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the Lean degree index is zero, the input degree is one and both routes give zero. There is no boundary to a negative degree in this nonnegative complex.",
+      "clause": "chain-map-condition",
+      "conclusion": "Applying the retraction after the ambient boundary equals applying the restricted boundary after the retraction. Equality after inclusion expresses exactly this chain map condition.",
+      "definitions": "The subtype coercions identify a prefix chain with its underlying ambient chain. The right hand boundary on a prefix chain is the restricted differential after inclusion.",
+      "dependencies": "The boundary, prefix support and degreewise left inverse together express a split inclusion in the category of chain complexes.",
+      "hypotheses": "The inclusion is injective and the ambient boundary preserves the prefix submodule by the signed concatenation identity.",
+      "nonvacuity": "For alphabets with at least two letters the equation also constrains chains starting with a smaller letter, since the quantified input ranges over the full ambient chain module.",
+      "quantifiers": "The chain equation holds for every positive input degree and every ambient chain of that degree, using the same family chosen for the alphabet.",
+      "scope_and_credit": "The positive direction is the splitting assertion of Conjecture Five dot Seven, part one. A homology decomposition would follow from such a chain retraction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38aab2dfac61507834f7a3ecccdc92953362f852c8f53487a5958b2e5bddacbd",
+  "repository": "lean4human/L4H-20261211-084548-AE25-HomflyptYangBaxterMaximumLetterPrefixSplitting",
+  "reviewer_operation": "site-review-I2etHBO78I2xsapYmwLA1dbEHmeFHJIy2NaX7Y--opE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first item of Conjecture Five dot Seven on page eighteen explicitly specifies one prepended maximum letter and a suffix using the whole alphabet. The audit checks the polynomial coefficients and all face and boundary conventions against the first section, and the prefix subcomplex property against Proposition Five dot Five. A split inclusion requires a single family for every nonnegative degree, with a left inverse and the chain equation in every positive degree. The frozen target contains both conditions with the original positive splitting direction. The second item and the ordered-block conjecture refer to distinct subcomplexes.",
+  "source_digest": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988",
+  "target_id": "proposition"
+}
