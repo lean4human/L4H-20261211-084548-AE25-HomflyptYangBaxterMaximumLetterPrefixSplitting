@@ -24,6 +24,30 @@
           "value": "若存在链收缩映射，就能对每个字母表大小在链复形层面分出以最大字母起首的链，并在同调中得到相应的直和因子。"
         }
       },
+      "review": {
+        "boundary_cases": "In degree zero the ambient module has the empty basis word and the prefix subset is empty. The boundary from degree one is zero because both faces delete the only letter.",
+        "correspondence": {
+          "conclusion": "For each alphabet there is a linear retraction of the inclusion in every degree, with all components forming one chain map.",
+          "correspondence": "The successor alphabet size and the last element represent the positive size and maximum in the paper. The supported word submodule is precisely the fixed-prefix span, and the equality after inclusion expresses commutation with its restricted boundary.",
+          "definitions": "Definitions One dot Five and One dot Seven specify the normalized crossing, the ordered faces and the wall deletions. The first section gives the alternating boundary. Proposition Five dot Five establishes its behavior on ordered concatenations.",
+          "hypotheses": "The coefficient ring is the integral polynomial ring in the normalization parameter. Each finite nonempty ordered alphabet is allowed. The prefix fixes its maximum letter and the suffix uses the entire alphabet.",
+          "reviewer": "site-review-I2etHBO78I2xsapYmwLA1dbEHmeFHJIy2NaX7Y--opE",
+          "scope": "This is the first separately numbered item of Conjecture Five dot Seven. The second item has a smaller suffix alphabet, and Conjecture Five dot Six concerns the subcomplex formed from all allowed block cutoffs.",
+          "source_statement": "Conjecture Five dot Seven, part one, on page eighteen of the first arXiv version asks whether the subcomplex obtained by prepending the maximum letter to arbitrary words splits the ambient chain complex."
+        },
+        "dependencies": "The frozen target imports Mathlib for ordinary algebraic constructions and defines the crossing, faces, boundary and support in the proposition itself. The identification of the restricted differential uses Proposition Five dot Five, part two.",
+        "domains": "Alphabet sizes are positive, word lengths and chain degrees are nonnegative, and the coefficient parameter is an indeterminate over the integers.",
+        "evidence": {
+          "audit_sha256": "79e31a2f37a65a3e998bf37808de6d31c32b278fff9d4f6af568c052c4745f8d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38aab2dfac61507834f7a3ecccdc92953362f852c8f53487a5958b2e5bddacbd"
+        },
+        "nonvacuity": "The prefix contains the constant maximum word in each positive degree. With at least two letters it is a proper span, and the chain condition also quantifies over words starting with a smaller letter.",
+        "preparer": "site-publication-b94a688cc891830e15145d496d21d4e96e3488b5",
+        "reviewer": "site-review-I2etHBO78I2xsapYmwLA1dbEHmeFHJIy2NaX7Y--opE",
+        "source_sha256": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988",
+        "target_digest": "ff39e6cc03cf9df9e0ea1688c0220e023c131d4cc7c3d345064133d40f811a83"
+      },
       "source": {
         "authors": [
           "Anthony Christiana",
@@ -40,7 +64,7 @@
         "revision": "b94a688cc891830e15145d496d21d4e96e3488b5",
         "sha256": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff39e6cc03cf9df9e0ea1688c0220e023c131d4cc7c3d345064133d40f811a83"
     }
   }
