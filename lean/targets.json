@@ -37,11 +37,11 @@
         "locator": "Section Five dot One, page eighteen, Conjecture Five dot Seven, part one. Definitions One dot Five and One dot Seven on pages three and four give the normalized operator and face maps. Proposition Five dot Five on page eighteen gives the boundary identity for ordered concatenation.",
         "path": "README.md",
         "prior_credit": "Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun posed this conjecture in the first arXiv version published in February 2025.",
-        "revision": "b94a688cc891830e15145d496d21d4e96e3488b5",
-        "sha256": "aa677e855e49a01a8c00d04e8311e7a0c8c4a93b6113f329a3ca3e2df7179988"
+        "revision": "e8618f0854dac84d339fffe7607ff3dde95c1f2a",
+        "sha256": "48a75ed2c68ece50d6bf0963df6f1b755d4447b33be39b8ff3d9d42eab12013f"
       },
       "state": "preparing",
-      "target_digest": "ff39e6cc03cf9df9e0ea1688c0220e023c131d4cc7c3d345064133d40f811a83"
+      "target_digest": "9f88b7786f8db2abfcaa88e0ef60e465eca75264008161e31d139f55908be82d"
     }
   }
 }
