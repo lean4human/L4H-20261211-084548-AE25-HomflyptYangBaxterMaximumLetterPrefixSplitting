@@ -31,6 +31,27 @@ $$
 $$
 Prepending the maximum letter satisfies $\partial_n(v_m w)=-v_m\partial_{n-1}(w)$ for $n\ge 2$. The two faces agree in degree one, so $\partial_1=0$. Thus the ambient boundary restricts to $D_\bullet^m$.
 
+## Source attribution
+
+Authors: Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, Hongdae Yun
+
+Location: Section Five dot One, page eighteen, Conjecture Five dot Seven, part one. Definitions One dot Five and One dot Seven on pages three and four give the normalized operator and face maps. Proposition Five dot Five on page eighteen gives the boundary identity for ordered concatenation.
+
+Anthony Christiana, Ben Clingenpeel, Huizheng Guo, Jinseok Oh, Józef H. Przytycki, Xiao Wang, and Hongdae Yun posed this conjecture in the first arXiv version published in February 2025.
+
+Previous manuscript commit: `b94a688cc891830e15145d496d21d4e96e3488b5`
+
+## 中文题面
+
+对每个整数 $m\ge 1$，设 $C_\bullet^m$ 为有序字母表 $X^{(m)}=\{v_1<\cdots<v_m\}$ 在系数环 $k=\mathbb{Z}[y^2]$ 上的二项 HOMFLYPT 杨–巴克斯特链复形。令 $D_0^m=0$。对每个 $n\ge 1$，令 $D_n^m=v_m C_{n-1}^m$ 为全部以 $v_m$ 起首的长为 $n$ 的基字在 $k$ 上的张成子模。余下的 $n-1$ 个字母可以取自整个 $X^{(m)}$，允许再次出现 $v_m$。
+
+对每个 $m\ge 1$，包含映射 $D_\bullet^m\hookrightarrow C_\bullet^m$ 是否都在链复形层面分裂？等价地，对每个 $m$，是否存在一族同时对所有 $n\ge 0$ 定义的 $k$-线性映射 $p_n:C_n^m\to D_n^m$，满足
+$$
+p_n\circ\iota_n=\mathrm{id}_{D_n^m}\quad(n\ge 0),\qquad
+p_{n-1}\circ\partial_n=\partial_n^D\circ p_n\quad(n\ge 1),
+$$
+其中 $\iota_n$ 是包含映射，$\partial_n^D$ 是限制到子复形上的边界？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

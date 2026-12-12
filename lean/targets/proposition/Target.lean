@@ -33,10 +33,10 @@ def wishpool_target_prop : Prop :=
     rightWall m n (positions.foldl (fun v j => crossing m n j v) c)
   let boundary (m n : ℕ) (c : Chain m (n + 1)) : Chain m n :=
     ∑ i : Fin (n + 1), ((-1 : k) ^ (i.val + 1)) • (leftFace m n i c - rightFace m n i c)
-  let prefix (m n : ℕ) : Submodule k (Chain m n) :=
+  let prefixSubmodule (m n : ℕ) : Submodule k (Chain m n) :=
     Finsupp.supported k k {w : Word m n | ∃ i : Fin n, i.val = 0 ∧ w i = Fin.last m}
-  ∀ m : ℕ, ∃ p : ∀ n : ℕ, Chain m n →ₗ[k] prefix m n,
-    (∀ n : ℕ, (p n).comp (prefix m n).subtype = LinearMap.id) ∧
+  ∀ m : ℕ, ∃ p : ∀ n : ℕ, Chain m n →ₗ[k] prefixSubmodule m n,
+    (∀ n : ℕ, (p n).comp (prefixSubmodule m n).subtype = LinearMap.id) ∧
     ∀ (n : ℕ) (c : Chain m (n + 1)),
       (p n (boundary m n c) : Chain m n) =
         boundary m n (p (n + 1) c : Chain m (n + 1))
