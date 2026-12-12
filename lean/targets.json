@@ -24,6 +24,30 @@
           "value": "若存在链收缩映射，就能对每个字母表大小在链复形层面分出以最大字母起首的链，并在同调中得到相应的直和因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word generates the ambient degree-zero module. The prefix submodule is zero there. The faces out of degree one both delete the sole letter, so their signed difference is zero. The singleton alphabet is included.",
+        "correspondence": {
+          "conclusion": "For every alphabet size a single family of linear maps must be a left inverse to inclusion in every degree and commute with the differential out of every positive degree.",
+          "correspondence": "Index the positive alphabet sizes by the successor of a natural number and use zero-based positions for word coordinates. Compare the two sides of the restricted chain-map equation after the injective subtype inclusion.",
+          "definitions": "The normalized crossing, tensor-word modules, two wall deletions and signed left-minus-right boundary use the paper’s definitions. The maximum-prefix module consists of the supported finite linear combinations.",
+          "hypotheses": "Use the full nonempty finite ordered alphabet and the integral polynomial coefficient ring in the squared variable. The differential is the normalized two-term differential.",
+          "reviewer": "site-review-ZQlHmvc7gqTakkWbEc3jsXCURiU2MEth2HSJCpc7ghc",
+          "scope": "The frozen goal is the first explicitly stated maximum-prefix conjecture. The other printed item uses a reduced suffix alphabet. The separately settled ordered-block conjecture concerns a variable cutoff.",
+          "source_statement": "Page eighteen, Section Five, subsection one, Conjecture Five dot Seven, part one asks for the chain splitting of the subcomplex formed by prefixing words on the entire alphabet with the maximum letter."
+        },
+        "dependencies": "The normalization and face maps come from the first section, and the signed differential convention from the first and second sections. The ordered concatenation identity in Proposition Five dot Five supplies the boundary restriction.",
+        "domains": "Alphabet sizes run over the positive integers. Chain degrees include zero. Each coefficient is an integral polynomial in a formal variable corresponding to the square parameter.",
+        "evidence": {
+          "audit_sha256": "981ffb9c16fb830c5bf021eeea518d952622fe0b1906b47288ce84ff38bdc809",
+          "owner_pull_request": 2,
+          "proposal_sha256": "7a7eefad1e3f24e97fdc53a7b601fc3f39698dfa32941f8f9793a93ea9e99c7b"
+        },
+        "nonvacuity": "At every positive degree the word consisting entirely of the maximum letter belongs to the prefix basis. The joint conditions use the same family and require the chain equation on every ambient chain.",
+        "preparer": "site-publication-e8618f0854dac84d339fffe7607ff3dde95c1f2a",
+        "reviewer": "site-review-ZQlHmvc7gqTakkWbEc3jsXCURiU2MEth2HSJCpc7ghc",
+        "source_sha256": "48a75ed2c68ece50d6bf0963df6f1b755d4447b33be39b8ff3d9d42eab12013f",
+        "target_digest": "9f88b7786f8db2abfcaa88e0ef60e465eca75264008161e31d139f55908be82d"
+      },
       "source": {
         "authors": [
           "Anthony Christiana",
@@ -40,7 +64,7 @@
         "revision": "e8618f0854dac84d339fffe7607ff3dde95c1f2a",
         "sha256": "48a75ed2c68ece50d6bf0963df6f1b755d4447b33be39b8ff3d9d42eab12013f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f88b7786f8db2abfcaa88e0ef60e465eca75264008161e31d139f55908be82d"
     }
   }
